@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM Sherkhon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-one"></div>
+    <div class="bg-shape bg-shape-two"></div>
+
+    <main class="layout">
+      <section class="hero card">
+        <p class="eyebrow">CRM SHERKHON</p>
+        <h1>Mijozlar bilan ishlashni bir joyga jamlang</h1>
+        <p>
+          Front-end va back-end birlashgan: kontakt qo'shing, ro'yxatni
+          yangilang, holatni kuzating.
+        </p>
+        <div id="system-status" class="badge">Server tekshirilmoqda...</div>
+      </section>
+
+      <section class="panel card">
+        <div class="panel-head">
+          <h2 id="form-title">Yangi kontakt</h2>
+          <span>Majburiy: Ism, Email</span>
+        </div>
+
+        <form id="contact-form" class="form-grid">
+          <label>
+            Ism familiya
+            <input
+              type="text"
+              name="full_name"
+              placeholder="Ali Valiyev"
+              required
+            />
+          </label>
+
+          <label>
+            Email
+            <input
+              type="email"
+              name="email"
+              placeholder="ali@example.com"
+              required
+            />
+          </label>
+
+          <label>
+            Telefon
+            <input type="text" name="phone" placeholder="+998901112233" />
+          </label>
+
+          <label>
+            Kompaniya
+            <input type="text" name="company" placeholder="Sherkhon LLC" />
+          </label>
+
+          <label>
+            Status
+            <select name="status">
+              <option value="">Tanlang</option>
+              <option value="lead">lead</option>
+              <option value="prospect">prospect</option>
+              <option value="customer">customer</option>
+              <option value="inactive">inactive</option>
+            </select>
+          </label>
+
+          <div class="form-actions">
+            <button id="submit-btn" type="submit">Saqlash</button>
+            <button id="cancel-edit-btn" class="ghost" type="button">
+              Bekor qilish
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel card list-panel">
+        <div class="panel-head">
+          <h2>Kontaktlar</h2>
+          <button id="refresh-btn" class="ghost" type="button">Yangilash</button>
+        </div>
+
+        <div class="filters">
+          <label>
+            Qidiruv
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Ism, email, telefon, kompaniya"
+            />
+          </label>
+          <label>
+            Status filter
+            <select id="status-filter">
+              <option value="">Barchasi</option>
+              <option value="lead">lead</option>
+              <option value="prospect">prospect</option>
+              <option value="customer">customer</option>
+              <option value="inactive">inactive</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="contacts-info" class="muted">Yuklanmoqda...</p>
+        <div id="contacts-list" class="contacts-list"></div>
+        <div class="pager">
+          <button id="prev-page-btn" class="ghost" type="button">Oldingi</button>
+          <span id="page-indicator">1-bet</span>
+          <button id="next-page-btn" class="ghost" type="button">Keyingi</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
